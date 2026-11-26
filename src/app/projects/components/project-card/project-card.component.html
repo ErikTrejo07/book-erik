@@ -1,77 +1,69 @@
+<article class="project-card h-100">
 
-
-  <div class="card h-100">
-
-  <div class="card-header">
-
-    <h6 class="text-body-secondary">
-      {{ project.company | uppercase }} -
-      {{ project.customer | uppercase }}
-    </h6>
-
-    <span>
-      <small class="text-body-secondary">
-        {{ project.channel | uppercase }} | {{ project.year }}
-      </small>
-    </span>
-
+  <!-- Decorativa: el título identifica el proyecto y su enlace cubre toda la tarjeta -->
+  <div class="project-card-image-container">
+    <img
+      [src]="project.coverImage"
+      class="project-card-image"
+      alt=""
+      width="240"
+      height="152"
+      loading="lazy"
+      decoding="async">
   </div>
 
-  <div class="card-body bg-light">
+  <div class="project-card-content">
 
-    <h5 class="card-title">
-      <strong>{{ project.name }}</strong>
-    </h5>
+    <p class="project-card-meta">
+      <span>{{ project.company }}</span>
+      <span class="project-card-meta-separator" aria-hidden="true">·</span>
+      <span>{{ project.customer }}</span>
+    </p>
 
-    <p class="card-text">
+    <h3 class="project-card-title">
+      <!-- Único enlace de la tarjeta (stretched link: su ::after cubre el article) -->
+      <a
+        [routerLink]="['/projects/by', project.id]"
+        class="project-card-link">
+        {{ project.name }}
+      </a>
+    </h3>
+
+    <p class="project-card-description">
       {{ project.shortDescription }}
     </p>
 
-    <div class="row g-0">
+    <div class="project-card-details">
 
-      <div class="col-5">
+      <span *ngIf="project.channel" class="project-card-tag">
+        <span class="visually-hidden">Canal:</span>
+        {{ project.channel }}
+      </span>
 
-        <img
-          [src]="project.coverImage"
-          class="img-fluid rounded"
-          [alt]="project.name">
+      <span *ngIf="project.device" class="project-card-tag project-card-device">
+        <span class="visually-hidden">Dispositivo:</span>
+        {{ project.device }}
+      </span>
 
-      </div>
-
-      <div class="col-7">
-
-        <div class="px-2">
-
-          <p class="card-text">
-            Canal:
-            <strong>{{ project.device }}</strong>
-          </p>
-
-          <p class="card-text">
-            Herramientas:
-            <strong>{{ project.tools.join(', ') }}</strong>
-          </p>
-
-          <p class="card-text">
-            Cliente:
-            <strong>{{ project.customer }}</strong>
-          </p>
-
-        </div>
-
-      </div>
+      <span class="project-card-year">
+        {{ project.year }}
+      </span>
 
     </div>
 
-    <a
-      [routerLink]="['/projects/by', project.id]"
-      class="btn btn-outline-primary btn-sm mt-3">
+    <div class="project-card-tools">
+      <span class="project-card-tools-label">Herramientas</span>
+      <span>{{ project.tools.join(' · ') }}</span>
+    </div>
 
-      Más información
-
-    </a>
+    <!-- Solo visual: la navegación la resuelve el enlace del título -->
+    <div class="project-card-footer" aria-hidden="true">
+      <span class="project-card-cta">
+        Ver proyecto
+        <span class="project-card-cta-arrow">→</span>
+      </span>
+    </div>
 
   </div>
 
-</div>
-
+</article>
