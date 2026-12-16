@@ -1,53 +1,97 @@
-import { Component } from '@angular/core';
-import { ProjectsService } from '../../services/projects.service';
-import { Project } from '../../interfaces/project.interface';
+import { AfterViewInit, Component } from '@angular/core';
+
 import { Channel } from '../../interfaces/channel.type';
+import { Project } from '../../interfaces/project.interface';
+import { ProjectFilter, ProjectsViewStateService } from '../../services/projects-view-state.service';
+import { ProjectsService } from '../../services/projects.service';
+
+/** Canales posibles; solo se muestran los que tienen proyectos propios («Otros» hoy no). */
+const CHANNEL_FILTERS: Channel[] = ['Móvil', 'Web', 'Autoservicio', 'Otros'];
+/** Proyectos multicanal: aparecen en cualquier filtro de canal (regla existente). */
+const MULTICHANNEL = 'Multicanal';
 
 @Component({
   selector: 'projects-section',
   templateUrl: './projects-section.component.html',
   styleUrls: ['./projects-section.component.css'],
 })
-export class ProjectsSectionComponent {
+export class ProjectsSectionComponent implements AfterViewInit {
 
-  public channels: Channel[] = [
-    'Todos',
-    'Móvil',
-    'Web',
-    'Autoservicio',
-    'Otros'
-  ];
+  readonly filters: ProjectFilter[];
 
-  public selected: Channel = 'Todos';
+  /** Resultado visible (se recalcula solo al cambiar de filtro). */
+  featured: Project[] = [];
+  rest: Project[] = [];
+
+  private readonly featuredAll: Project[];
+  private readonly restAll: Project[];
 
   constructor(
-    private projectsService: ProjectsService
-  ) {}
+    projectsService: ProjectsService,
+    private readonly state: ProjectsViewStateService,
+  ) {
+    const projects = projectsService.projects;
 
-  get projects(): Project[] {
-    return [...this.projectsService.projects];
-  }
+    // Orden compartido con la navegación del detalle (ProjectsService)
+    this.featuredAll = projectsService.featuredProjects;
+    this.restAll = projectsService.otherProjects;
 
-  get filteredProjects(): Project[] {
-
-    if (this.selected === 'Todos') {
-      return this.projects;
+    this.filters = [
+      ...(this.featuredAll.length ? ['Destacados' as const] : []),
+      'Todos',
+      ...CHANNEL_FILTERS.filter(channel => projects.some(project => project.channel === channel)),
+    ];
+    if (!this.filters.includes(this.state.selected)) {
+      this.state.selected = this.filters[0];
     }
 
-    return this.projects.filter(
-      project =>
-        project.channel === this.selected ||
-        project.channel === 'Multicanal'
-    );
-
+    this.applyFilter();
   }
 
-  setTab(channel: Channel): void {
+  ngAfterViewInit(): void {
+    if (this.state.returnToProjects) {
+      this.state.returnToProjects = false;
+      // Sin animación: el usuario vuelve directamente a la sección
+      setTimeout(() => document.getElementById('seccion4')?.scrollIntoView());
+    }
+  }
 
-    if (!channel) return;
+  get selected(): ProjectFilter {
+    return this.state.selected;
+  }
 
-    this.selected = channel;
+  /** En canales y «Todos», los destacados se marcan con su etiqueta; en «Destacados» sería redundante. */
+  get showBadge(): boolean {
+    return this.selected !== 'Destacados';
+  }
 
+  get visibleCount(): number {
+    return this.featured.length + this.rest.length;
+  }
+
+  setFilter(filter: ProjectFilter): void {
+    this.state.selected = filter;
+    this.applyFilter();
+  }
+
+  trackById(_: number, project: Project): number {
+    return project.id;
+  }
+
+  private applyFilter(): void {
+    const selected = this.selected;
+
+    if (selected === 'Destacados') {
+      this.featured = this.featuredAll;
+      this.rest = [];
+      return;
+    }
+
+    const matches = (project: Project): boolean =>
+      selected === 'Todos' || project.channel === selected || project.channel === MULTICHANNEL;
+
+    this.featured = this.featuredAll.filter(matches);
+    this.rest = this.restAll.filter(matches);
   }
 
 }

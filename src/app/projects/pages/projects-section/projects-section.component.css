@@ -1,19 +1,58 @@
-.projects-header {
-  height: 60px;
-  padding: 0;
-  background-color: #4F4F4F;
+/* Fondo gris muy claro para que las tarjetas blancas destaquen.
+   Se aplica aquí (no con .ui-section--alt) para no alterar --color-text-muted dentro de las tarjetas. */
+.projects {
+  background: var(--color-bg-alt);
 }
 
-a {
+.projects__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+.projects__filter {
+  min-height: 40px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
   cursor: pointer;
 }
 
-@media (max-width: 480px) {
+.projects__filter:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
 
-  .nav-pills .nav-link {
-    font-size: 14px;
-    padding: 8px 8px;
-    margin: 2px;
+/* Activo: relleno de acento (blanco sobre #2F6AE9 = 4,82:1) */
+.projects__filter[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.projects__filter:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.projects__grid {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* Destacados: 1 columna en móvil, 2×2 desde tablet */
+@media (min-width: 768px) {
+  .projects__grid--featured {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
+.projects__grid + .projects__grid {
+  margin-top: var(--space-3);
 }

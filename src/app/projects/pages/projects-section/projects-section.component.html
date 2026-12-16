@@ -1,34 +1,39 @@
+<div class="ui-section ui-font projects">
+  <div class="ui-container">
 
-<header class="projects-header navbar navbar-dark">
-  <div class="container">
-    <h2 class="navbar-brand fw-normal mb-0">PROYECTOS</h2>
-  </div>
-</header>
+    <header class="ui-section-header">
+      <p class="ui-eyebrow mb-0">Proyectos</p>
+      <h2 class="ui-h2">Proyectos seleccionados</h2>
+    </header>
 
-<div class="d-flex justify-content-center p-3 bg-light">
-
-  <ul *ngFor="let channel of channels" class="nav nav-pills">
-    <li class="nav-item">
-      <a (click)="setTab(channel)" [ngClass]="{ 'active': selected === channel }" class="nav-link" >{{channel}}</a>
-    </li>
-  </ul>
-</div>
-
-<!-- Mismo .container que el encabezado para alinear título y grid -->
-<div class="container py-4">
-
-  <div class="row g-4">
-
-    <div
-      *ngFor="let project of filteredProjects"
-      class="col-12 col-md-6 col-xl-4">
-
-      <projects-card
-        [project]="project">
-      </projects-card>
-
+    <div class="projects__filters" role="group" aria-label="Filtrar proyectos">
+      <button
+        *ngFor="let filter of filters"
+        type="button"
+        class="projects__filter"
+        [attr.aria-pressed]="selected === filter"
+        (click)="setFilter(filter)">
+        {{ filter }}
+      </button>
     </div>
 
-  </div>
+    <!-- Anuncia el número de resultados a lectores de pantalla -->
+    <p class="visually-hidden" aria-live="polite">{{ visibleCount }} proyectos mostrados</p>
 
+    <!-- Destacados primero: la cuadrícula se adapta a los disponibles (sin huecos vacíos) -->
+    <ul *ngIf="featured.length" class="list-unstyled mb-0 projects__grid projects__grid--featured">
+      <li *ngFor="let project of featured; trackBy: trackById">
+        <projects-card [project]="project" [featured]="true" [badge]="showBadge"></projects-card>
+      </li>
+    </ul>
+
+    <ul *ngIf="rest.length" class="list-unstyled mb-0 ui-grid ui-grid--3 projects__grid">
+      <li *ngFor="let project of rest; trackBy: trackById">
+        <projects-card [project]="project"></projects-card>
+      </li>
+    </ul>
+
+    <p *ngIf="!visibleCount" class="mb-0">No hay proyectos en esta categoría.</p>
+
+  </div>
 </div>

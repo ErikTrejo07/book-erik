@@ -16,7 +16,7 @@ export const PROJECTS: Project[] = [
       'En este proyecto tuve la oportunidad de participar en el diseño del cambio de imagen de los ATM’s de BBVA, diseñando componentes más simples y copies más claros.',
       'Como conclusión del proyecto, a lo largo de 3 años, logramos diseñar una interfaz única en el mercado de autoservicio mexicano, que otorga una experiencia más amigable y completa en los ATM’s.',
      ],
-    coverImage: './assets/img-nueva-imagen.jpg',
+    coverImage: './assets/img-nueva-imagen-atm-portada.png',
     device: 'Cajero',
     tools: [ 'Adobe flash (Animate)'],
     problems: [
@@ -55,7 +55,7 @@ export const PROJECTS: Project[] = [
       'En este proyecto tuve la oportunidad de participar en el diseño del flujo de activación de notificaciones por correo y SMS.',
       'Como conclusión del proyecto logramos diseñar una experiencia única en el mercado de autoservicio mexicano, para incentivar a los clientes a cambiar sus comprobantes impresos, por comprobantes digitales.',
      ],
-    coverImage: './assets/img-eliminar-comprobante.jpg',
+    coverImage: './assets/img-atm02-portada.png',
     device: 'Cajero',
     tools: [ 'Adobe flash (Animate)'],
     problems: [
@@ -76,7 +76,7 @@ export const PROJECTS: Project[] = [
     ]
   },{
     id: 2,
-    name: 'Diseño del sistema de turnos (Podio) ',
+    name: 'Sistema de turnos',
     company:'Getronics',
     customer: 'BBVA Bancomer',
     year: '2013',
@@ -87,7 +87,7 @@ export const PROJECTS: Project[] = [
       'En este proyecto tuve la oportunidad de participar en el diseño del nuevo Podio que se ocuparía en las nuevas sucursales de BBVA Bancomer.',
       'Como conclusión del proyecto logramos diseñar una experiencia única en el mercado financiero mexicano, para que los clientes pudieran tomar un turno deslizando su tarjeta de cualquier producto de BBVA.',
      ],
-    coverImage: './assets/img-podio.jpg',
+    coverImage: './assets/img-podio-portada.png',
     device: 'Podio',
     tools: [ 'Adobe flash (Animate)'],
     problems: [
@@ -119,7 +119,7 @@ export const PROJECTS: Project[] = [
       'En este proyecto tuve la oportunidad de participar en el diseño de una nueva funcionalidad en Practicajas, que es poco conocida, pero desde el 2014, se pueden hacer depósitos con cheques.',
       'Como conclusión del proyecto logramos diseñar una experiencia única en el mercado financiero mexicano, para que los clientes pudieran cobrar sus cheques en el área de autoservicio de BBVA Bancomer, en cualquier horario, los 365 días del año.',
      ],
-    coverImage: './assets/img-cheques.jpg',
+    coverImage: './assets/img-deposito-cheques-portada.png',
     device: 'Practicaja',
     tools: [ 'Adobe flash (Animate)'],
     problems: [
@@ -149,7 +149,7 @@ export const PROJECTS: Project[] = [
       'En este proyecto tuve la oportunidad de participar en el diseño de flujos de contratación de productos como consumo preaprobado, seguros e incrementos de línea.',
       'Como conclusión del proyecto logramos diseñar una experiencia para el mercado financiero mexicano, en la que los clientes podían contratar productos oneclic, de forma rápida, sencilla y en cualquier canal de BBVA Bancomer.',
      ],
-    coverImage: './assets/img-one-clic.png',
+    coverImage: './assets/img-oneclic-portada.png',
     device: 'Autoservicio, Móvil, Web',
     tools: [ 'Adobe flash (Animate)', 'Illustrator'],
     problems: [
@@ -190,7 +190,7 @@ export const PROJECTS: Project[] = [
       'En este proyecto tuve la oportunidad de participar en el diseño del sistema GUIA que constaba de mucha información y muchas tablas.',
       'Como conclusión del proyecto logramos diseñar una experiencia bastante mejorada de la versión anterior, muy limpia y muy elegante. En esta versión era más legible la información.',
      ],
-    coverImage: './assets/img-guia.jpg',
+    coverImage: './assets/img-guia-portada.png',
     device: 'Web',
     tools: [ 'Illustrator'],
     problems: [
@@ -227,7 +227,7 @@ export const PROJECTS: Project[] = [
       'Como conclusión del proyecto logramos diseñar una aplicación que lograba ayudar a los clientes a resolver ciertas dudas que tenía con sus productos de manera autoservicio y 100% digital.',
      'Logramos un producto, que sin llamar a la Línea Bancomer, el cliente pudiera consultar el NIP de sus tarjetas, bloquearlas por perdida o robo, tramitar su reposición y hasta levantar una aclaración de cargos no reconocidos.',
     ],
-    coverImage: './assets/img-linea-bancomer.jpg',
+    coverImage: './assets/img-linea-bancomer-portada.png',
     device: 'Móvil',
     tools: [ 'Illustrator'],
     problems: [
@@ -267,7 +267,7 @@ export const PROJECTS: Project[] = [
       'En este proyecto tuve la oportunidad de participar en el diseño de un apartado de la app Banca móvil para el segmento alto de BBVA Bancomer, donde puedan consultar los saldos de sus cuentas y contratos patrimoniales.',
       'Como conclusión del proyecto logramos diseñar una nueva funcionalidad para brindar una experiencia única a los clientes patrimoniales, con la facultad de consultar sus contratos patrimoniales.',
      ],
-    coverImage: './assets/img-patrimonial.jpg',
+    coverImage: './assets/img-distincion-patrimonial-portada.png',
     device: 'Móvil',
     tools: [ 'Illustrator'],
     problems: [
@@ -289,24 +289,20 @@ export const PROJECTS: Project[] = [
     ]
   },{
     id: 8,
-    name: 'Diseño App TDC Empresarial',
+    name: 'App TDC Empresarial',
     company:'Getronics',
     customer: 'BBVA Bancomer',
     year: '2016',
     channel: 'Móvil',
-    shortDescription: 'Diseño de la app Tarjeta de crédito empresarial, para gestionar viajes y registro de facturas para uso interno de los colaboradores de BBVA Bancomer.',
+    shortDescription: 'Diseño UX/UI de una aplicación móvil para facilitar la gestión de viajes corporativos, consulta de movimientos y control de gastos asociados a una tarjeta empresarial.',
     description: [
-      'BBVA Bancomer necesitaba una plataforma para que los colaboradores puedan conocer rutas, horarios y lista de espera para uso interno.',
-      'En este proyecto tuve la oportunidad de participar en el diseño de la app Transporte corporativo, una plataforma innovadora diseñada con el brand corporativo, para otorgarle un buen servicio de transporte al colaborador.',
-      'Como conclusión del proyecto logramos diseñar una aplicación que logra brindar el servicio de transporte, para que los colaboradores se puedan trasladar de su casa al trabajo y de regreso, de una forma fácil y segura.',
+      'BBVA Bancomer buscaba ofrecer una experiencia más sencilla para gestionar los gastos relacionados con viajes corporativos. El proyecto contemplaba una solución móvil que permitiera a los usuarios consultar información de sus viajes, administrar su tarjeta y dar seguimiento a sus gastos.',
+      'Diseñar una experiencia que integrara los principales procesos del viaje en una misma aplicación, facilitando tareas como la búsqueda de vuelos y hospedaje, la selección de una tarjeta de viaje y la comprobación de gastos.',
     ],
-    coverImage: './assets/img-tdc-empresarial.jpg',
+    coverImage: './assets/img-tdc-empresarial-portada.png',
     device: 'Móvil',
     tools: [ 'Illustrator'],
-    problems: [
-      'Se necesita dar a conocer las rutas y horarios del transporte corporativo que ofrece BBVA Bancomer para sus colaboradores.',
-      'Se requiere que los colaboradores puedan apartar su lugar en la ruta y horario de su preferencia para poder abordar un vehículo.',
-    ],
+    problems: [],
     targets: [
       'Colaboradores de BBVA Bancomer',
     ],
@@ -319,18 +315,18 @@ export const PROJECTS: Project[] = [
     ]
   },{
     id: 9,
-    name: 'Sistema Único de Controversias',
+    name: 'Sistema Único de Controversias (SUC)',
     company:'TATA Consultancy Services',
     customer: 'E-global',
     year: '2017',
     channel: 'Web',
-    shortDescription: 'Diseño y programación front del sistema para resolver las aclaraciones que los clientes hacen a los bancos por cargos no reconocidos detectados en sus tarjetas bancarias.',
+    shortDescription: 'Plataforma para la gestión, seguimiento y control de pólizas.',
     description: [
       'E-global necesitaba centralizar todas sus operaciones en un sólo sistema que pudiera atender a todos sus clientes de forma homologada y llevar la contabilidad.',
       'En este proyecto tuve la oportunidad de participar en el diseño y la programación front del sistema para resolver las aclaraciones que los clientes hacen a los bancos por cargos no reconocidos detectados en sus tarjetas bancarias.',
       'Como conclusión del proyecto logramos diseñar una aplicación que puede dar servicio para resolver las controversias que puedan existir entre emisores y adquirentes.',
     ],
-    coverImage: './assets/img-suc.jpg',
+    coverImage: './assets/img-suc-portada.png',
     device: 'Web',
     tools: [ 'Sketch', 'HTML'],
     problems: [
@@ -350,18 +346,18 @@ export const PROJECTS: Project[] = [
     ]
   },{
     id: 10,
-    name: 'App Transporte corporativo',
+    name: 'Transporte Corporativo',
     company:'TATA Consultancy Services',
     customer: 'BBVA Bancomer',
     year: '2017',
     channel: 'Móvil',
-    shortDescription: 'Diseño de la app Transporte corporativo, para conocer rutas, horarios y lista de espera para uso interno de los colaboradores de BBVA Bancomer.',
+    shortDescription: 'App móvil para la gestión y reserva de traslados corporativos.',
     description: [
       'BBVA Bancomer necesitaba una plataforma para que los colaboradores puedan conocer rutas, horarios y lista de espera para uso interno.',
       'En este proyecto tuve la oportunidad de participar en el diseño de la app Transporte corporativo, una plataforma innovadora diseñada con el brand corporativo, para otorgarle un buen servicio de transporte al colaborador.',
       'Como conclusión del proyecto logramos diseñar una aplicación que logra brindar el servicio de transporte, para que los colaboradores se puedan trasladar de su casa al trabajo y de regreso, de una forma fácil y segura.',
     ],
-    coverImage: './assets/img-transporte-corp.jpg',
+    coverImage: './assets/img-app-transporte-portada.png',
     device: 'Móvil',
     tools: [ 'Sketch', 'Marvel', 'Zeplin', 'HTML'],
     problems: [
@@ -375,7 +371,7 @@ export const PROJECTS: Project[] = [
     {
       title: 'Solución final',
       description: 'En este proyecto hicimos múltiples iteraciones después de cada test, hasta llegar a la solución final. Retomamos una propuesta de diseño que ya se había trabajado y se rediseñó para tener una mejor experiencia.',
-      images: ['./assets/img-tdc-empresarial-s01-01.png','./assets/img-tdc-empresarial-s01-02.png','./assets/img-tdc-empresarial-s01-03.png','./assets/img-tdc-empresarial-s01-04.png'],
+      images: ['./assets/img-app-transporte-s01-01.png','./assets/img-app-transporte-s01-02.png','./assets/img-app-transporte-s01-03.png','./assets/img-app-transporte-s01-04.png'],
     }
     ]
   },{
@@ -392,7 +388,7 @@ export const PROJECTS: Project[] = [
       'Como conclusión del proyecto logramos diseñar una aplicación que logra acercar a las personas, haciendo una comunidad dentro de la organización.',
       'Logramos un producto que integrará a los colaboradores, invitando y dando a conocer a las actividades recreativas que ofrece BBVA Bancomer.',
     ],
-    coverImage: './assets/img-bhappy.jpg',
+    coverImage: './assets/img-bhappy-portada.png',
     device: 'Móvil',
     tools: [ 'Sketch', 'Marvel', 'Zeplin', 'HTML'],
     problems: [
@@ -423,7 +419,7 @@ export const PROJECTS: Project[] = [
       'Como conclusión del proyecto logramos diseñar una aplicación líder en el mercado colombiano que logra acercar a las pequeñas y medianas empresas con los inversionistas.',
       'Logramos un producto que integrará los distintos tipos de usuario, las empresas necesitaban inscribir su proyecto y los aportadores podrán elegir los distintos proyectos disponibles en los cuales quieran invertir.',
     ],
-    coverImage: './assets/img-a2censo.jpg',
+    coverImage: './assets/img-a2censo-portada.png',
     device: 'Web',
     tools: [ 'Sketch', 'Marvel', 'Zeplin'],
     problems: [
@@ -447,15 +443,15 @@ export const PROJECTS: Project[] = [
     company:'TATA Consultancy Services',
     customer: 'Scotiabank',
     year: '2020',
-    channel: 'Móvil',
-    shortDescription: 'Diseño de la experiencia única y homologada, para el proceso de contraseñas dinámicas en todos los productos de Scotiabank.',
+    channel: 'Multicanal',
+    shortDescription: 'Diseño y estandarización de una solución de verificación y autenticación para múltiples productos y canales digitales.',
     description: [
       'Tuve la oportunidad de participar en el diseño de la experiencia única y homologada, para el proceso de contraseñas dinámicas en todos los productos de Scotiabank.',
       'En ese momento, Scotiabank utilizaba códigos OTP para la autenticación y verificación de sus clientes, pero la experiencia no era la misma en los diferentes canales que se utilizaba.',
       'Se diseñó un flujo que pudiera ser más simple y que estuviera homologado en los canales web y móvil.',
     ],
-    coverImage: './assets/img-otp.jpg',
-    device: 'Móvil',
+    coverImage: './assets/img-otp-portada.png',
+    device: 'Multicanal',
     tools: [ 'Sketch', 'InVision', 'Zeplin'],
     problems: [
       'Cada producto tiene diferentes elementos, tanto textos como imágenes.',
@@ -489,7 +485,7 @@ export const PROJECTS: Project[] = [
       'Tuve la oportunidad de participar en el diseño de una experiencia diferenciada para clientes existentes en Scotiabank, para la contratación de una Cuenta Digital N2.',
       'Como conclusión del proyecto logramos desarrollar un proceso de apertura muy rápido, en solo 9 clics.',
     ],
-    coverImage: './assets/img-n2-digital.jpg',
+    coverImage: './assets/img-n2-portada.png',
     device: 'Web',
     tools: [ 'Sketch', 'InVision', 'Zeplin', 'Figma'],
     problems: [
@@ -517,17 +513,17 @@ export const PROJECTS: Project[] = [
     name: 'Sistema OCRA',
     company:'GFT',
     customer: 'AMIS',
-    year: '2021 - 2022',
-    channel: 'Web',
-    shortDescription: 'Lideré el diseño para el sitio web de la plataforma de control de robos y recuperación de vehículos única en México.',
+    year: '2022',
+    channel: 'Web responsivo',
+    shortDescription: 'Reingeniería del sistema de control de robos y recuperación de vehículos.',
     description: [
       'AMIS, es la Asociación Mexicana de Instituciones de Seguros y tiene la necesidad de renovar el sistema OCRA Virtual, pues ya lleva más de 10 años de operación y sus tiempos de respuesta son muy lentos.',
       'Tuve la oportunidad de liderar el diseño para el sitio web, para el rediseño completo de este sistema, para el control de robos y recuperación de vehículos única en México.',
       'Como conclusión del proyecto logramos desarrollar una aplicación única en México con elementos innovadores y prácticos, que responden a las necesidades específicas de nuestro cliente.',
       'Logramos un producto visualmente atractivo y fácil de usar.',
     ],
-    coverImage: './assets/img-ocra.jpg',
-    device: 'Web',
+    coverImage: './assets/img-ocra-portada.png',
+    device: 'Web responsivo',
     tools: [ 'Figma'],
     problems: [
       'Actualmente, AMIS ya siente obsoleto el sistema OCRA Virtual, pues ya lleva más de 10 años de operación y sus tiempos de respuesta son muy lentos.',
@@ -559,13 +555,13 @@ export const PROJECTS: Project[] = [
     customer: 'Santander',
     year: '2023',
     channel: 'Móvil',
-    shortDescription: 'Diseño de flujos de ventas digitales para productos, incremento de línea de crédito, seguros de auto y seguros no auto; para diferentes canales de Santander.',
+    shortDescription: 'Diseño de una experiencia móvil para solicitar un incremento de línea de crédito, desde la oferta hasta la confirmación de la solicitud.',
     description: [
       'Santander necesitaba ofrecer sus productos, donde los clientes pudieran contratarlos de una forma fácil, sencilla y totalmente digital.',
       'En este proyecto tuve la oportunidad de participar en el diseño de flujos de contratación de productos como consumo preaprobado, contratación de TDC, incremento de línea, seguros de auto y seguros no auto; para sus diferentes canales digitales.',
       'Como conclusión del proyecto logramos diseñar una experiencia para el mercado financiero, en la que los clientes podían contratar productos de forma rápida, sencilla y remota 100% digital.',
     ],
-    coverImage: './assets/img-santander01.jpg',
+    coverImage: './assets/img-santander-portada-01.png',
     device: 'Móvil',
     tools: [ 'Figma', 'Maze'],
     problems: [
@@ -583,5 +579,30 @@ export const PROJECTS: Project[] = [
       images: ['./assets/img-santander01-s01-01.jpg','./assets/img-santander01-s01-02.jpg','./assets/img-santander01-s01-03.jpg','./assets/img-santander01-s01-04.jpg'],
       }
     ]
+  }
+  ,{
+    // Cotizador de Seguros de Auto: caso de estudio completo en case-studies.data.ts.
+    id: 17,
+    name: 'Cotizador de Seguros de Auto',
+    company: 'GFT',
+    customer: 'MAPFRE',
+    year: '2025',
+    channel: 'Web',
+    shortDescription: 'De una prueba de concepto para MAPFRE a un cotizador de seguros de auto modular, configurable y reutilizable para distintas aseguradoras.',
+    description: [
+      'Las aseguradoras enfrentan fricción en sus procesos digitales de cotización y venta de seguros de auto, lo que impacta negativamente la experiencia del usuario y las tasas de conversión. Desde la consultoría, se identificó una oportunidad para estandarizar y mejorar este proceso mediante una solución reutilizable que reduzca tiempos de implementación y se adapte a distintos modelos de negocio y capacidades técnicas.',
+      'El proyecto comenzó como una prueba de concepto para MAPFRE y evolucionó hacia un asset modular, configurable y reutilizable para distintas aseguradoras.',
+    ],
+    coverImage: './assets/Cotizador-portada.png',
+    device: 'Escritorio y móvil',
+    tools: ['Figma', 'Appian'],
+    problems: [
+      'Experiencias digitales fragmentadas que afectan la conversión.',
+      'Altos tiempos y costos de implementación por soluciones hechas a la medida.',
+      'Dependencia de desarrollos complejos que dificultan la escalabilidad.',
+      'Necesidad de construir la solución sobre APPIAN como plataforma low-code, considerando sus capacidades y limitaciones técnicas.',
+    ],
+    targets: [],
+    solutions: [],
   }
 ];

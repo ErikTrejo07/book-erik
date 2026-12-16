@@ -1,67 +1,45 @@
-.main-header {
-	position: relative;
-	/* background-image: url(/assets/Fondo-Inicio.jpg); */
-	background-size: cover;
-  background-position: center; /* Centra la imagen de fondo */
-  background-repeat: no-repeat;
-	min-height: 668px;
+/* Tipografía, color, botones y espaciados vienen de las clases ui-* globales */
+
+/* Móvil: texto primero y foto debajo */
+.hero {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
 }
 
-div h2 {
-  font: 42px/1.5em Avenir;
-  letter-spacing: 8px;
+.hero__content {
+  --ui-gap: var(--space-2);
 }
 
-div h4 {
-  font: 28px/1.5em Avenir;
-  letter-spacing: 4px;
+.hero__actions {
+  --ui-gap: var(--space-2);
+  margin-top: var(--space-1);
 }
 
-div p {
-  font: 18px/1.5em Avenir;
-}
-a span {
-  font: 12px/1.5em Avenir;
-}
-
-/* Estilos para diferentes tamaños de pantalla */
-@media (max-width: 768px) {
-  .background-image {
-    background-size: contain; /* Ajusta la imagen al tamaño del elemento */
-    background-position: top; /* La imagen de fondo se posiciona en la parte superior */
-  }
+/* 1:1 (original 1291×1218, fondo blanco): conserva rostro y hombros.
+   Sin radio, sombra ni máscara: el fondo de la foto se funde con el blanco de la sección. */
+.hero__photo {
+  display: block;
+  width: 100%;
+  max-width: 304px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center;
 }
 
-@media (max-width: 480px) {
-  .main-header {
-    background-size: cover;
-    background-position: left;
+/* Escritorio: 7/5, menos aire vertical */
+@media (min-width: 992px) {
+  .ui-section {
+    --section-pad-y: calc(var(--space-8) + var(--space-1));
   }
 
-  div h2 {
-    font: 38px/1.5em Avenir;
-    letter-spacing: 8px;
+  .hero {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
 
-  div h4 {
-    font: 25px/1.5em Avenir;
-    letter-spacing: 4px;
-  }
-
-  div p {
-    font: 17px/1.5em Avenir;
+  .hero__photo {
+    max-width: 400px;
+    justify-self: center;
   }
 }
-
-a {
-  cursor: pointer;
-}
-
-/* .background-overlay {
-	position: absolute;
-	background: rgba(62, 88, 72, 0.7);
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
-} */

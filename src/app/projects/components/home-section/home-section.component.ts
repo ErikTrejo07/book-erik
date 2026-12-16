@@ -1,5 +1,6 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
+
+import { ProfileService } from '../../../profile/services/profile.service';
 
 @Component({
   selector: 'projects-home-section',
@@ -8,13 +9,12 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 })
 export class HomeSectionComponent {
 
-  imagenDeFondo = './assets/Fondo-Inicio';
+  readonly profile = this.profileService.profile;
+
+  constructor(private readonly profileService: ProfileService) {}
 
   scrollToSection(sectionId: string): void {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
   }
 
 }

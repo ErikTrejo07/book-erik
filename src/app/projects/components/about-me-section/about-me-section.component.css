@@ -1,14 +1,147 @@
-nav {
-  height: 60px;
-  padding: 0;
-  background-color: #4F4F4F;
+/* Tipografía, color y distribución vienen de las clases ui-* globales */
+
+.about__bio {
+  --ui-gap: var(--space-2);
 }
 
-.row {
-  margin-right: 0;
+.about__lead {
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
 }
 
-div p {
-  font: 14px/1.5em Avenir;
-  color: #4F4F4F;
+.about__aside {
+  --ui-gap: var(--space-3);
+}
+
+/* Separadores finos entre bloques, sin tarjetas */
+.about__group + .about__group {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.about__title {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-base);
+}
+
+.about__list {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.about__list li {
+  display: flex;
+  flex-direction: column;
+}
+
+.about__name {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+/* Distribución: móvil bio → lateral → especialidades; escritorio 2/1 con especialidades bajo la bio */
+.about {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-areas: "bio" "aside" "skills";
+}
+
+.about__bio { grid-area: bio; }
+.about__aside { grid-area: aside; }
+.about__skills { grid-area: skills; }
+
+@media (min-width: 992px) {
+  .about {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "bio aside" "skills aside";
+    column-gap: var(--space-8);
+    row-gap: var(--space-5);
+  }
+
+  .about__skills {
+    align-self: start;
+  }
+}
+
+.about__skills {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Grupos apilados (alarga la columna izquierda y equilibra con la lateral) */
+.about__skill-groups {
+  --ui-gap: var(--space-3);
+}
+
+/* Separación propia: evita heredar el gap de los grupos */
+.about__tags {
+  --ui-gap: var(--space-1);
+}
+
+.about__group-title {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.about__group-num {
+  color: var(--color-accent);
+}
+
+/* Etiqueta discreta: fondo blanco y borde, sin sombra */
+.about__tag {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Icono + texto: formación, cursos e idiomas comparten una columna de 44px
+   para que el texto quede alineado en los tres bloques */
+.about__list .about__media {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.about__logo,
+.about__slot {
+  flex-shrink: 0;
+  width: 44px;
+}
+
+.about__logo {
+  height: 44px;
+  object-fit: contain;
+}
+
+.about__slot {
+  display: flex;
+  justify-content: center;
+}
+
+.about__icon {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.about__icon--flag {
+  width: 28px;
+  height: 28px;
+}
+
+.about__media-text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Idiomas: «Español · Nativo» en una línea */
+.about__media-text--inline {
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--space-1);
 }

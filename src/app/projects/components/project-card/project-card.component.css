@@ -1,214 +1,113 @@
-/* Tarjeta: position relative ancla el stretched link del título.
-   Las variables --pc-* concentran tamaños; el modo compacto (3 columnas) solo las redefine. */
+/* Tarjeta con variables del sistema; etiquetas vienen de .ui-tag global */
 .project-card {
-  --pc-pad: 18px 20px;
-  --pc-gap: 14px;
-  --pc-tools-mb: 24px;
-  --pc-title: 1.2rem;
-  --pc-desc: 0.9rem;
-  --pc-meta: 0.72rem;
-  --pc-tag: 0.78rem;
-  --pc-tag-pad: 5px 10px;
-  --pc-small: 0.85rem;
-  --pc-cta: 0.9rem;
-
   position: relative;
   display: flex;
   flex-direction: column;
-  background: #ffffff;
-  border: 1px solid #e8e8e8;
-  border-radius: 16px;
+  height: 100%;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
   overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: box-shadow var(--duration-base) var(--ease-standard);
 }
 
+/* Sin sombra en reposo (basta el borde); hover discreto, sin desplazamiento ni zoom */
 .project-card:hover {
-  transform: translateY(-4px);
-  border-color: #d6d6d6;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-md);
 }
 
-/* Imagen: la altura escala con el ancho de la columna */
-.project-card-image-container {
+.project-card__media {
   aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: #f5f5f5;
+  background: var(--color-bg-alt);
 }
 
-.project-card-image {
+.project-card__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.35s ease;
 }
 
-.project-card:hover .project-card-image {
-  transform: scale(1.025);
-}
-
-/* Contenido */
-.project-card-content {
+.project-card__body {
   display: flex;
-  flex-direction: column;
   flex: 1;
-  padding: var(--pc-pad);
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3) var(--space-3);
 }
 
-.project-card-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 6px;
-  font-size: var(--pc-meta);
-  font-weight: 600;
-  color: #6c757d;
+.project-card__meta {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
-.project-card-meta-separator {
-  color: #b5b5b5;
+.project-card__title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-snug);
 }
 
-.project-card-title {
-  margin: 0 0 8px;
-  font-size: var(--pc-title);
-  font-weight: 700;
-  line-height: 1.25;
+.project-card--featured .project-card__title {
+  font-size: var(--text-xl);
 }
 
 /* Enlace único: su ::after cubre toda la tarjeta */
-.project-card-link {
-  color: #1d1d1f;
+.project-card__link {
+  color: var(--color-text);
   text-decoration: none;
 }
 
-.project-card-link::after {
+.project-card__link::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
   border-radius: inherit;
 }
 
-.project-card:hover .project-card-link {
-  color: #2f6ae9;
+.project-card:hover .project-card__link {
+  color: var(--color-accent);
 }
 
-/* Foco solo con teclado; inset para no recortarse con overflow: hidden */
-.project-card-link:focus-visible {
-  outline: none;
+.project-card__link:focus-visible {
+  outline: 0;
 }
 
-.project-card-link:focus-visible::after {
-  box-shadow: inset 0 0 0 3px #2f6ae9;
+.project-card__link:focus-visible::after {
+  box-shadow: inset 0 0 0 3px var(--color-accent);
 }
 
-.project-card-description {
-  margin-bottom: var(--pc-gap);
-  color: #5f6368;
-  font-size: var(--pc-desc);
-  line-height: 1.5;
+.project-card__desc,
+.project-card__year {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
-/* Canal / dispositivo / año */
-.project-card-details {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: var(--pc-gap);
+.project-card__details {
+  --ui-gap: var(--space-1);
 }
 
-.project-card-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: var(--pc-tag-pad);
-  border-radius: 999px;
-  background: #f1f4fa;
-  color: #2f6ae9;
-  font-size: var(--pc-tag);
-  font-weight: 600;
-}
-
-.project-card-device {
-  background: #f3f3f3;
-  color: #555555;
-}
-
-.project-card-year {
-  color: #777777;
-  font-size: var(--pc-small);
-}
-
-.project-card-tools {
+/* Herramientas separadas de los metadatos */
+.project-card__tools {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  margin-bottom: var(--pc-tools-mb);
-  color: #555555;
-  font-size: var(--pc-small);
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
 }
 
-.project-card-tools-label {
-  color: #8a8a8a;
-  font-size: var(--pc-meta);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-/* Pie (solo visual) */
-.project-card-footer {
+.project-card__cta {
   margin-top: auto;
-  padding-top: var(--pc-gap);
-  border-top: 1px solid #eeeeee;
-}
-
-.project-card-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #2f6ae9;
-  font-size: var(--pc-cta);
-  font-weight: 600;
-}
-
-.project-card-cta-arrow {
-  transition: transform 0.2s ease;
-}
-
-.project-card:hover .project-card-cta-arrow {
-  transform: translateX(4px);
-}
-
-/* Desktop grande (3 columnas, ver projects-section): versión compacta */
-@media (min-width: 1200px) {
-  .project-card {
-    --pc-pad: 14px 16px;
-    --pc-gap: 10px;
-    --pc-tools-mb: 14px;
-    --pc-title: 1.05rem;
-    --pc-desc: 0.84rem;
-    --pc-meta: 0.68rem;
-    --pc-tag: 0.72rem;
-    --pc-tag-pad: 4px 9px;
-    --pc-small: 0.8rem;
-    --pc-cta: 0.84rem;
-  }
+  padding-top: var(--space-1);
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-card,
-  .project-card-image,
-  .project-card-cta-arrow {
+  .project-card {
     transition: none;
-  }
-
-  .project-card:hover,
-  .project-card:hover .project-card-image,
-  .project-card:hover .project-card-cta-arrow {
-    transform: none;
   }
 }

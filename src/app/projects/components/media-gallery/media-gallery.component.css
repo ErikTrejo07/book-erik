@@ -1,0 +1,132 @@
+/* Miniaturas: marcos uniformes, la imagen completa (contain) sobre gris claro */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-2);
+}
+
+.gallery--pair,
+.gallery--feature {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+
+/* Destacado: la primera imagen a todo el ancho, el resto debajo */
+.gallery--feature li:first-child {
+  grid-column: 1 / -1;
+}
+
+/* Diagramas y flujos: una por fila, a todo el ancho del contenedor */
+.gallery--wide {
+  grid-template-columns: 1fr;
+}
+
+.gallery__thumb {
+  display: block;
+  width: 100%;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-alt);
+  cursor: zoom-in;
+}
+
+.gallery__thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+/* Diagramas y solución final (wide/feature): sin marco, composición completa */
+.gallery--bare .gallery__thumb {
+  padding: 0;
+  border-color: transparent;
+  background: none;
+}
+
+/* Tamaño natural como máximo: las imágenes pequeñas no se amplían ni pierden nitidez */
+.gallery--bare .gallery__thumb img {
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  aspect-ratio: auto;
+}
+
+.gallery__thumb:hover {
+  border-color: var(--color-accent);
+}
+
+.gallery__thumb:focus-visible,
+.viewer__btn:focus-visible,
+.viewer__stage:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Visor */
+.viewer {
+  width: min(100vw - 32px, 1400px);
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+}
+
+.viewer::backdrop {
+  background: rgba(32, 41, 54, 0.75);
+}
+
+.viewer__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-height: calc(100vh - 32px);
+  padding: var(--space-2);
+}
+
+.viewer__bar,
+.viewer__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.viewer__btn {
+  min-height: 40px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.viewer__stage {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-sm);
+}
+
+.viewer__stage img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100vh - 200px);
+  margin: 0 auto;
+  object-fit: contain;
+  background: var(--color-bg); /* PNG transparentes legibles sobre el fondo gris */
+}
+
+/* Tamaño real: sin límites, se recorre con desplazamiento */
+.viewer__stage--actual img {
+  max-width: none;
+  max-height: none;
+}

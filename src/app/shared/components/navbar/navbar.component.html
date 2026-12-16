@@ -1,21 +1,42 @@
-<nav class="navbar fixed-top navbar-expand-md navbar-dark bg-dark">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#">Erik Trejo</a>
-    <button class="navbar-toggler" type="button" (click)="toggleCollapse()" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
+<header class="site-nav">
+  <div class="ui-container site-nav__bar">
+
+    <button type="button" class="site-nav__brand" (click)="scrollToSection('seccion1')">Erik Trejo</button>
+
+    <!-- Solo visible en móvil/tablet -->
+    <button
+      #menuToggle
+      type="button"
+      class="site-nav__toggle"
+      aria-controls="site-nav-menu"
+      [attr.aria-expanded]="isMenuOpen"
+      (click)="toggleMenu()">
+      <span class="visually-hidden">Menú</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path *ngIf="!isMenuOpen" d="M4 7h16M4 12h16M4 17h16"/>
+        <path *ngIf="isMenuOpen" d="M6 6l12 12M18 6L6 18"/>
+      </svg>
     </button>
-    <div class="collapse navbar-collapse div-justify" id="navbarNavAltMarkup" [hidden]="isCollapsed">
-      <div class="navbar-nav">
 
-        <a [class.active]="currentSection === 'seccion1'" (click)="scrollToSection('seccion1')" class="mx-md-1 nav-link my-auto">INICIO</a>
-        <a [class.active]="currentSection === 'seccion2'" (click)="scrollToSection('seccion2')" class="mx-md-1 nav-link my-auto">ACERCA DE MI</a>
-        <a [class.active]="currentSection === 'seccion3'" (click)="scrollToSection('seccion3')" class="mx-md-1 nav-link my-auto">MI EXPERIENCIA</a>
-        <a [class.active]="currentSection === 'seccion4'" (click)="scrollToSection('seccion4')" class="mx-md-1 nav-link my-auto">PROYECTOS</a>
-        <button (click)="descargarArchivo()" class="btn btn-primary cv"> DESCARGAR CV</button>
+    <nav id="site-nav-menu" class="site-nav__menu" [class.is-open]="isMenuOpen" aria-label="Principal">
+      <ul class="site-nav__list list-unstyled mb-0">
+        <li *ngFor="let section of sections">
+          <button
+            type="button"
+            class="site-nav__link"
+            [class.is-active]="currentSection === section.id"
+            [attr.aria-current]="currentSection === section.id ? 'true' : null"
+            (click)="scrollToSection(section.id)">
+            {{ section.label }}
+          </button>
+        </li>
+      </ul>
 
-
+      <div class="site-nav__actions">
+        <a class="site-nav__link" [href]="cvHref" download>Descargar CV</a>
+        <a class="ui-btn ui-btn--primary site-nav__cta" [href]="contactHref">Contactar</a>
       </div>
-    </div>
-  </div>
-</nav>
+    </nav>
 
+  </div>
+</header>

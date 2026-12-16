@@ -1,4 +1,16 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
+
+import { ProfileService } from '../../../profile/services/profile.service';
+
+interface NavSection {
+  id: string;
+  label: string;
+}
+
+/** Debe coincidir con el breakpoint de escritorio de navbar.component.css. */
+const DESKTOP_MIN_WIDTH = 992;
+/** Altura del navbar (64px) + margen: una sección es la activa cuando su borde superior pasa este punto. */
+const ACTIVE_SECTION_OFFSET = 96;
 
 @Component({
   selector: 'shared-navbar',
@@ -7,45 +19,59 @@ import { Component, HostListener } from '@angular/core';
 })
 export class NavbarComponent {
 
-  currentSection: string = 'seccion1';
-  isCollapsed = true;
+  readonly sections: NavSection[] = [
+    { id: 'seccion1', label: 'Inicio' },
+    { id: 'seccion2', label: 'Acerca de mí' },
+    { id: 'seccion3', label: 'Experiencia' },
+    { id: 'seccion4', label: 'Proyectos' },
+  ];
 
+  readonly contactHref = `mailto:${this.profileService.profile.contact.email}`;
+  /** Enlace temporal: pendiente de una versión actualizada del CV sin teléfono. */
+  readonly cvHref = 'assets/CV_Erik_Trejo_2024.pdf';
 
-  @HostListener('window:scroll', [])
+  currentSection = 'seccion1';
+  isMenuOpen = false;
+
+  @ViewChild('menuToggle', { static: true })
+  private menuToggle!: ElementRef<HTMLButtonElement>;
+
+  constructor(private readonly profileService: ProfileService) {}
+
+  @HostListener('window:scroll')
   onScroll(): void {
-    const sections = document.querySelectorAll('section');
-    let currentSection = '';
-    sections.forEach(section => {
-      const sectionTop = section.getBoundingClientRect().top;
-      if (sectionTop <= 60) {
-        currentSection = section.id;
+    let current = this.sections[0].id;
+    for (const section of this.sections) {
+      const element = document.getElementById(section.id);
+      if (element && element.getBoundingClientRect().top <= ACTIVE_SECTION_OFFSET) {
+        current = section.id;
       }
-    });
-    this.currentSection = currentSection;
+    }
+    this.currentSection = current;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.isMenuOpen) {
+      this.isMenuOpen = false;
+      this.menuToggle.nativeElement.focus();
+    }
+  }
+
+  @HostListener('window:resize')
+  onResize(): void {
+    if (this.isMenuOpen && window.innerWidth >= DESKTOP_MIN_WIDTH) {
+      this.isMenuOpen = false;
+    }
+  }
+
+  toggleMenu(): void {
+    this.isMenuOpen = !this.isMenuOpen;
   }
 
   scrollToSection(sectionId: string): void {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-    this.isCollapsed = true;
-  }
-
-  toggleCollapse(): void {
-    this.isCollapsed = !this.isCollapsed;
-  }
-
-  descargarArchivo() {
-    const nombreArchivo = 'CV_Erik_Trejo_2024.pdf';  // Nombre del archivo en la carpeta assets
-    const archivoURL = `assets/${nombreArchivo}`;  // Ruta relativa al archivo en la carpeta assets
-
-    const link = document.createElement('a');
-    link.href = archivoURL;
-    link.download = nombreArchivo;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+    this.isMenuOpen = false;
   }
 
 }

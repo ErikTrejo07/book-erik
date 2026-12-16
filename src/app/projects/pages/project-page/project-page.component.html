@@ -1,180 +1,188 @@
+<shared-header-bar></shared-header-bar>
 
+<main *ngIf="project; else missing" class="ui-font">
+  <article>
 
-<div *ngIf="project">
-
-  <sahred-header-bar
-    [project]="project">
-  </sahred-header-bar>
-
-  <div class="container-fluid">
-
-    <div
-      class="row"
-      style="margin-top: 100px;">
-
-      <div class="col-12 col-md-9">
-
-        <h4>
-          <strong>
-            En {{ project.company }} para {{ project.customer }}
-          </strong>
-        </h4>
-
-        <br>
-
-        <p *ngFor="let paragraph of project.description">
-          {{ paragraph }}
-        </p>
-
+    <!-- Encabezado -->
+    <header class="ui-section detail__hero">
+      <div class="ui-container ui-stack detail__intro">
+        <nav aria-label="Ruta de navegación">
+          <ol class="list-unstyled mb-0 detail__crumbs">
+            <li><button type="button" class="ui-text-button" (click)="backToProjects()">Proyectos</button></li>
+            <li aria-current="page">{{ project.name }}</li>
+          </ol>
+        </nav>
+        <p class="ui-eyebrow mb-0">{{ project.company }} · {{ project.customer }}</p>
+        <h1 #pageTitle class="ui-h1 detail__title" tabindex="-1">{{ project.name }}</h1>
+        <p class="ui-lead ui-prose mb-0">{{ project.shortDescription }}</p>
+        <p *ngIf="caseStudy && caseStudy.caseStudyLabel !== false" class="mb-0"><span class="ui-tag">Caso de estudio</span></p>
+        <img
+          *ngIf="caseStudy?.cover as cover"
+          class="img-fluid"
+          [src]="cover.src" [alt]="cover.alt" [attr.width]="cover.width" [attr.height]="cover.height"
+          fetchpriority="high">
       </div>
+    </header>
 
+    <div class="ui-container detail__layout">
 
-      <div class="col-12 col-md-3">
+      <!-- Ficha: primero en móvil, columna derecha fija en escritorio -->
+      <aside class="detail__facts" aria-label="Ficha del proyecto">
+        <dl class="mb-0">
+          <div *ngIf="caseStudy?.role"><dt>Rol</dt><dd class="mb-0">{{ caseStudy?.role }}</dd></div>
+          <div><dt>Empresa</dt><dd class="mb-0">{{ project.company }}</dd></div>
+          <div><dt>Cliente</dt><dd class="mb-0">{{ project.customer }}</dd></div>
+          <div><dt>Año</dt><dd class="mb-0">{{ project.year }}</dd></div>
+          <div *ngIf="project.channel"><dt>Canal</dt><dd class="mb-0">{{ project.channel }}</dd></div>
+          <div *ngIf="showDevice"><dt>Punto de contacto</dt><dd class="mb-0">{{ project.device }}</dd></div>
+          <div *ngIf="project.tools.length"><dt>Herramientas</dt><dd class="mb-0">{{ project.tools.join(' · ') }}</dd></div>
+        </dl>
+      </aside>
 
-        <div class="row g-0">
+      <div class="detail__main">
 
-          <div class="col-4 col-md-12">
+        <!-- Autoría: mi participación separada de la metodología del equipo -->
+        <section *ngIf="caseStudy?.contribution?.length || caseStudy?.methodology || caseStudy?.team?.length" class="detail__block" aria-labelledby="participacion">
+          <h2 id="participacion" class="ui-h2">Mi participación</h2>
+          <ul *ngIf="caseStudy?.contribution?.length" class="list-unstyled mb-0 ui-cluster detail__tags">
+            <li *ngFor="let item of caseStudy?.contribution" class="ui-tag">{{ item }}</li>
+          </ul>
 
-            <img
-              [src]="project.coverImage"
-              class="img-fluid border mb-2"
-              [alt]="project.name">
-
+          <div *ngIf="caseStudy?.team?.length">
+            <h3 class="ui-h3 detail__h3">Equipo y responsabilidades</h3>
+            <div class="detail__split">
+              <div *ngFor="let member of caseStudy?.team">
+                <p class="fw-semibold mb-1">
+                  {{ member.role }} <span *ngIf="member.mine" class="ui-tag">Mi rol</span>
+                </p>
+                <ul class="ui-small mb-0"><li *ngFor="let entry of member.responsibilities">{{ entry }}</li></ul>
+              </div>
+            </div>
           </div>
 
-          <div class="col-8 col-md-12 px-2">
-
-            <p class="card-text">
-              Proyecto:
-              <strong>{{ project.name }}</strong>
-            </p>
-
-            <p class="card-text">
-              Canal:
-              <strong>{{ project.device }}</strong>
-            </p>
-
-            <p class="card-text">
-              Herramientas:
-              <strong>{{ project.tools.join(', ') }}</strong>
-            </p>
-
+          <div *ngIf="caseStudy?.methodology as methodology" class="detail__method">
+            <h3 class="ui-h3 detail__h3">{{ methodology.title || 'Metodología de referencia del equipo' }}</h3>
+            <p class="ui-small ui-text-muted mb-1">{{ methodology.source }}</p>
+            <p class="ui-small mb-0">{{ methodology.note }}</p>
+            <ol class="list-unstyled mb-0 detail__phases">
+              <li *ngFor="let phase of methodology.phases" class="d-flex flex-column">
+                <strong>{{ phase.name }}</strong>
+                <span *ngIf="phase.duration" class="ui-small ui-text-muted">{{ phase.duration }}</span>
+                <span *ngIf="phase.note" class="ui-small">{{ phase.note }}</span>
+              </li>
+            </ol>
           </div>
+        </section>
 
-        </div>
+        <!-- Índice: solo en casos con varios bloques -->
+        <nav *ngIf="blocks.length > 2" class="detail__toc" aria-label="Contenido del caso">
+          <ol class="list-unstyled mb-0">
+            <li *ngFor="let block of blocks">
+              <button type="button" class="ui-text-button" (click)="scrollToBlock(block.id)">{{ block.number }} · {{ block.title }}</button>
+            </li>
+          </ol>
+        </nav>
 
-      </div>
+        <section *ngFor="let block of blocks" [id]="block.id" class="detail__block ui-anchor" [attr.aria-labelledby]="block.id + '-title'">
+          <p class="ui-eyebrow mb-1">{{ block.number }} · {{ block.phaseLabel }}</p>
+          <h2 [id]="block.id + '-title'" class="ui-h2">{{ block.title }}</h2>
 
-    </div>
+          <ng-container *ngFor="let item of block.items" [ngSwitch]="item.type">
 
+            <div *ngSwitchCase="'text'" class="ui-prose">
+              <h3 *ngIf="item.title" class="ui-h3 detail__h3">{{ item.title }}</h3>
+              <p *ngFor="let paragraph of $any(item).paragraphs" class="ui-body">{{ paragraph }}</p>
+            </div>
 
-    <br>
+            <div *ngSwitchCase="'list'" class="ui-prose">
+              <h3 *ngIf="item.title" class="ui-h3 detail__h3">{{ item.title }}</h3>
+              <ul *ngIf="$any(item).style === 'groups'" class="list-unstyled ui-cluster detail__tags">
+                <li *ngFor="let entry of $any(item).items" class="ui-tag ui-tag--neutral">{{ entry }}</li>
+              </ul>
+              <ol *ngIf="$any(item).style === 'steps'" class="ps-4 detail__steps">
+                <li *ngFor="let entry of $any(item).items">{{ entry }}</li>
+              </ol>
+              <ul *ngIf="$any(item).style === 'bullets'" class="ui-body">
+                <li *ngFor="let entry of $any(item).items">{{ entry }}</li>
+              </ul>
+            </div>
 
+            <!-- Evidencia: el tipo (usuarios reales, sintéticos, impacto esperado) siempre visible -->
+            <div *ngSwitchCase="'evidence'" class="detail__method ui-prose">
+              <p class="mb-2"><span class="ui-tag" [class.ui-tag--neutral]="$any(item).kind !== 'real'">{{ $any(item).label }}</span></p>
+              <h3 class="ui-h3 detail__h3">{{ item.title }}</h3>
+              <p *ngFor="let paragraph of $any(item).paragraphs" class="ui-body">{{ paragraph }}</p>
+              <ul *ngIf="$any(item).items?.length" class="ui-body"><li *ngFor="let entry of $any(item).items">{{ entry }}</li></ul>
+              <p *ngIf="$any(item).note" class="ui-small ui-text-muted mb-0">{{ $any(item).note }}</p>
+            </div>
 
-    <div class="row">
+            <!-- Valoraciones con su nota metodológica -->
+            <div *ngSwitchCase="'scores'" class="ui-prose">
+              <h3 class="ui-h3 detail__h3">{{ item.title }}</h3>
+              <p class="ui-small ui-text-muted">{{ $any(item).note }}</p>
+              <ol class="list-unstyled mb-0">
+                <li *ngFor="let score of $any(item).items; let i = index" class="d-flex justify-content-between gap-3 py-2 border-bottom ui-small">
+                  <span>{{ i + 1 }}. {{ score.label }}</span>
+                  <strong>{{ score.value }} %</strong>
+                </li>
+              </ol>
+            </div>
 
-      <div class="col-12 col-sm-6">
+            <figure *ngSwitchCase="'media'" class="m-0">
+              <h3 *ngIf="item.title" class="ui-h3 detail__h3">{{ item.title }}</h3>
+              <projects-media-gallery
+                [media]="$any(item).media"
+                [layout]="$any(item).layout"
+                [label]="item.title || block.title">
+              </projects-media-gallery>
+              <figcaption *ngIf="$any(item).caption" class="ui-small ui-text-muted">{{ $any(item).caption }}</figcaption>
+            </figure>
 
-      <h5>
-        <strong>Problemática</strong>
-      </h5>
+          </ng-container>
 
-      <ul class="my-3">
+          <div *ngIf="block.contribution?.mine?.length || block.contribution?.team?.length" class="detail__split">
+            <div *ngIf="block.contribution?.mine?.length">
+              <h3 class="ui-h3 detail__h3">Mi participación</h3>
+              <ul class="ui-small"><li *ngFor="let entry of block.contribution?.mine">{{ entry }}</li></ul>
+            </div>
+            <div *ngIf="block.contribution?.team?.length">
+              <h3 class="ui-h3 detail__h3">Equipo</h3>
+              <ul class="ui-small"><li *ngFor="let entry of block.contribution?.team">{{ entry }}</li></ul>
+            </div>
+          </div>
+        </section>
 
-        <li
-          *ngFor="let problem of project.problems"
-          class="my-2">
-
-          {{ problem }}
-
-        </li>
-
-      </ul>
-
-    </div>
-
-
-      <div class="col-12 col-sm-6">
-
-        <h5>
-          <strong>¿Para quién diseñamos?</strong>
-        </h5>
-
-        <div
-          *ngFor="let target of project.targets"
-          class="my-4">
-
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="32"
-            height="32"
-            fill="currentColor"
-            class="bi bi-person-fill"
-            viewBox="0 0 16 16">
-
-            <path
-              d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
-
-          </svg>
-
-          <span class="p-3">
-            <strong>{{ target }}</strong>
-          </span>
-
-        </div>
-
-      </div>
-
-    </div>
-
-
-    <br>
-
-
-    <div
-      *ngFor="let solution of project.solutions"
-      class="mt-4">
-
-      <div class="row">
-
-        <div>
-
-          <h5>
-            <strong>{{ solution.title }}</strong>
-          </h5>
-
-          <p
-            *ngIf="solution.description"
-            class="my-4">
-
-            {{ solution.description }}
-
-          </p>
-
-        </div>
+        <!-- Logros: solo con autorización de publicación -->
+        <section *ngIf="showOutcomes" class="detail__block" aria-labelledby="logros">
+          <h2 id="logros" class="ui-h2">Logros</h2>
+          <ul class="ui-body"><li *ngFor="let item of caseStudy?.outcomes?.items">{{ item }}</li></ul>
+        </section>
 
       </div>
-
-
-      <div
-        *ngIf="solution.images.length"
-        class="row pt-1">
-
-        <div
-          *ngFor="let image of solution.images"
-          class="col-6 col-sm-4 col-md-3">
-
-          <img
-            [src]="image"
-            class="img-fluid mb-2"
-            alt="Imagen del proyecto">
-
-        </div>
-
-      </div>
-
     </div>
 
-  </div>
+    <!-- Navegación entre proyectos (mismo orden que el filtro «Todos») -->
+    <nav class="ui-container detail__pager" aria-label="Más proyectos">
+      <a *ngIf="previous" [routerLink]="['/projects/by', previous.id]" class="detail__pager-link ui-focus-ring">
+        <span class="ui-small ui-text-muted">← Anterior</span>
+        <span>{{ previous.name }}</span>
+      </a>
+      <button type="button" class="ui-btn ui-btn--secondary" (click)="backToProjects()">Todos los proyectos</button>
+      <a *ngIf="next" [routerLink]="['/projects/by', next.id]" class="detail__pager-link ui-focus-ring text-end">
+        <span class="ui-small ui-text-muted">Siguiente →</span>
+        <span>{{ next.name }}</span>
+      </a>
+    </nav>
 
-</div>
+  </article>
+</main>
+
+<ng-template #missing>
+  <main *ngIf="notFound" class="ui-font ui-section">
+    <div class="ui-container ui-stack">
+      <h1 class="ui-h1">Proyecto no encontrado</h1>
+      <p class="ui-body mb-0">El proyecto que buscas no existe o ya no está disponible.</p>
+      <p class="mb-0"><button type="button" class="ui-btn ui-btn--primary" (click)="backToProjects()">Ver proyectos</button></p>
+    </div>
+  </main>
+</ng-template>

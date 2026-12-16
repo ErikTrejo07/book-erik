@@ -1,0 +1,52 @@
+<ul class="list-unstyled mb-0 gallery" [class.gallery--wide]="layout === 'wide'" [class.gallery--pair]="layout === 'pair'" [class.gallery--feature]="layout === 'feature'" [class.gallery--bare]="layout === 'wide' || layout === 'feature'">
+  <li *ngFor="let item of media; let i = index">
+    <figure class="mb-0">
+      <button #thumb type="button" class="gallery__thumb" (click)="open(i)">
+        <img
+          [src]="item.src"
+          [alt]="item.alt"
+          [attr.width]="item.width"
+          [attr.height]="item.height"
+          loading="lazy"
+          decoding="async">
+        <span class="visually-hidden">(ampliar imagen)</span>
+      </button>
+      <figcaption *ngIf="item.caption" class="ui-small ui-text-muted mt-1">{{ item.caption }}</figcaption>
+      <details *ngIf="item.description" class="ui-small mt-1">
+        <summary>Descripción de la imagen</summary>
+        <p class="mb-0">{{ item.description }}</p>
+      </details>
+    </figure>
+  </li>
+</ul>
+
+<dialog
+  #viewer
+  class="viewer"
+  [attr.aria-label]="label"
+  (close)="onClosed()"
+  (keydown)="onKeydown($event)"
+  (click)="onDialogClick($event)">
+
+  <div *ngIf="active" class="viewer__panel">
+    <div class="viewer__bar">
+      <p class="ui-small ui-text-muted mb-0" aria-live="polite">{{ current + 1 }} de {{ media.length }}</p>
+      <button type="button" class="viewer__btn" (click)="close()">
+        <span aria-hidden="true">✕</span><span class="visually-hidden">Cerrar visor</span>
+      </button>
+    </div>
+
+    <!-- Diagramas y flujos: tamaño real con desplazamiento; pantallas: ajustadas al visor -->
+    <div class="viewer__stage" [class.viewer__stage--actual]="actualSize" tabindex="0" [attr.aria-label]="'Imagen: ' + active.alt">
+      <img [src]="active.src" [alt]="active.alt" [attr.width]="active.width" [attr.height]="active.height">
+    </div>
+
+    <p *ngIf="active.caption" class="ui-small ui-text-muted mb-0">{{ active.caption }}</p>
+
+    <div *ngIf="media.length > 1" class="viewer__nav">
+      <button type="button" class="viewer__btn" (click)="step(-1)">← <span class="visually-hidden">Imagen</span> anterior</button>
+      <button type="button" class="viewer__btn" (click)="step(1)"><span class="visually-hidden">Imagen</span> siguiente →</button>
+    </div>
+  </div>
+
+</dialog>

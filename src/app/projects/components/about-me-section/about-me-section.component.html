@@ -1,59 +1,86 @@
+<div class="ui-section ui-section--alt ui-font">
+  <div class="ui-container">
 
+    <header class="ui-section-header">
+      <p class="ui-eyebrow mb-0">Acerca de mí</p>
+      <h2 class="ui-h2">Una mirada a mi trayectoria</h2>
+    </header>
 
-  <nav class="navbar navbar-expand-sm navbar-dark">
-    <div class="container-fluid">
-      <span class="navbar-brand">ACERCA DE MI </span>
-    </div>
-  </nav>
+    <div class="about">
 
-  <div class="h-contenido">
-    <div class="row">
-
-      <div class="col-12 col-md-7 col-lg-8">
-        <div class="row">
-          <div class="col-12 col-sm-5 col-md-12 col-lg-4 py-1 py-lg-5 my-1 my-lg-5 text-center">
-            <img src="./assets/img-perfil.png" class="img-fluid mx-auto d-block mw-100 max-vh-100" alt="imagen de perfil">
-          </div>
-
-          <div class="col-12 col-sm-7 col-md-12 col-lg-8 py-1 py-sm-5 py-md-1 py-lg-5 my-1 my-lg-5">
-            <div class="container-fluid">
-              <h2>RESUMEN</h2>
-              <p><strong>Soy Product Designer y llevo más de 10 años en la industria del diseño.</strong></p>
-
-              <p>Tengo una licenciatura en ciencias de la informática en el IPN y una maestría en Inteligencia Artificial
-                en la Universidad Internacional de la Rioja. Además de cursos de diseño y usabilidad, algunos impartidos por el TEC de Monterrey.</p>
-
-              <p>Actualmente estoy más enfocado en el diseño y experiencia del cliente, realizo actividades de investigación, análisis
-                y diseño para diferentes dispositivos.</p>
-              </div>
-          </div>
-        </div>
+      <!-- Biografía (opción A: frase principal + intro[0] + enfoque actual) -->
+      <div class="ui-stack ui-prose about__bio">
+        <p class="ui-lead about__lead mb-0">{{ profile.summary.lead }}</p>
+        <p class="ui-body mb-0">{{ profile.intro[0] }}</p>
+        <p class="ui-body mb-0">{{ profile.summary.paragraphs[1] }}</p>
       </div>
 
-      <div class="col-12 col-md-5 col-lg-4 bg-secondary">
-        <div class="container-fluid text-white">
-          <div class="mt-5 py-3 border-bottom border-bottom-dark border-bottom-2 border-bottom-dashed">
-            Nombre:   <strong>Erik Yael Trejo Barriga</strong>
-          </div>
-          <div class=" py-4 border-bottom border-bottom-dark border-bottom-2 border-bottom-dashed">
-            Edad:   <strong> {{ calcularEdad() }} años</strong>
-          </div>
-          <div class=" py-4 border-bottom border-bottom-dark border-bottom-2 border-bottom-dashed">
-            Ubicación:   <strong>México, CDMX</strong>
-          </div>
-          <div class=" py-4 border-bottom border-bottom-dark border-bottom-2 border-bottom-dashed">
-            Idioma:   <strong>Español (Nativo), Inglés (A2)</strong>
-          </div>
-          <div class="py-4 border-bottom border-bottom-dark border-bottom-2 border-bottom-dashed">
-            Correo:   <strong>erik.trejob@gmail.com</strong>
-          </div>
-          <div class=" py-4">
-            Celular:   <strong>55 1776 7940</strong>
-          </div>
-        </div>
+      <div class="ui-stack about__aside">
+
+        <section class="about__group">
+          <h3 class="ui-h3 about__title">Formación</h3>
+          <ul class="list-unstyled mb-0 about__list">
+            <li *ngFor="let item of education" class="about__media">
+              <!-- Decorativo: el nombre de la institución aparece en el texto -->
+              <img *ngIf="item.logo" [src]="item.logo" class="about__logo" alt="" width="44" height="44" loading="lazy">
+              <span class="about__media-text">
+                <span class="about__name">{{ item.degree }}</span>
+                <span class="ui-small ui-text-muted">{{ item.institution }} · <span class="text-nowrap">{{ item.startYear }}–{{ item.endYear }}</span></span>
+              </span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="about__group">
+          <h3 class="ui-h3 about__title">Cursos y certificaciones</h3>
+          <ul class="list-unstyled mb-0 about__list">
+            <li *ngFor="let item of certifications" class="about__media">
+              <!-- Decorativo: el emisor aparece en el texto -->
+              <span class="about__slot">
+                <img *ngIf="item.logo" [src]="item.logo" class="about__icon" alt="" width="36" height="36" loading="lazy">
+              </span>
+              <span class="about__media-text">
+                <span class="about__name">{{ item.name }}</span>
+                <span class="ui-small ui-text-muted">{{ item.issuer }} · {{ item.year }}</span>
+              </span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="about__group">
+          <h3 class="ui-h3 about__title">Idiomas</h3>
+          <ul class="list-unstyled mb-0 about__list">
+            <li *ngFor="let language of languages" class="about__media">
+              <!-- Decorativa: el idioma aparece en el texto -->
+              <span class="about__slot">
+                <img *ngIf="language.flag" [src]="language.flag" class="about__icon about__icon--flag" alt="" width="28" height="28" loading="lazy">
+              </span>
+              <span class="about__media-text about__media-text--inline">
+                <span class="about__name">{{ language.name }}</span>
+                <span class="ui-small ui-text-muted"><span aria-hidden="true">· </span>{{ language.level }}</span>
+              </span>
+            </li>
+          </ul>
+        </section>
+
       </div>
 
+
+      <!-- Especialidades: bajo la biografía en escritorio, al final en móvil -->
+      <section class="about__skills">
+        <h3 class="ui-h3 about__title">Especialidades</h3>
+        <div class="ui-stack about__skill-groups">
+          <div *ngFor="let group of specialties">
+            <h4 class="about__group-title">
+              <span class="about__group-num">{{ group.number }}.</span> {{ group.title }}
+            </h4>
+            <ul class="list-unstyled mb-0 ui-cluster about__tags">
+              <li *ngFor="let item of group.items" class="ui-tag about__tag">{{ item.label }}</li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </div>
+
   </div>
-
-
+</div>

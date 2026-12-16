@@ -12,6 +12,7 @@ import { HomeSectionComponent } from './components/home-section/home-section.com
 import { AboutMeSectionComponent } from './components/about-me-section/about-me-section.component';
 import { MyExperienceSectionComponent } from './components/my-experience-section/my-experience-section.component';
 import { ProjectPageComponent } from './pages/project-page/project-page.component';
+import { MediaGalleryComponent } from './components/media-gallery/media-gallery.component';
 
 @NgModule({
   declarations: [
@@ -21,7 +22,8 @@ import { ProjectPageComponent } from './pages/project-page/project-page.componen
     HomeSectionComponent,
     AboutMeSectionComponent,
     MyExperienceSectionComponent,
-    ProjectPageComponent
+    ProjectPageComponent,
+    MediaGalleryComponent,
   ],
   imports: [
     CommonModule,
